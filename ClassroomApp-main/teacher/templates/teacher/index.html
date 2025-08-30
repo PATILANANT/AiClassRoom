@@ -1,0 +1,28 @@
+<!-- teacher/templates/teacher/index.html -->
+{% extends 'teacher/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <h1>Welcome to Classroom AI</h1>
+    {% if user.is_authenticated %}
+        <p>Hello, {{ user.first_name }} {{ user.last_name }}! You're logged in as a teacher.</p>
+        
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Students</h5>
+                        <p class="card-text">{{ students_count }} registered</p>
+                        <a href="{% url 'teacher:student_list' %}" class="btn btn-primary">View All</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <a href="{% url 'teacher:upload' %}" class="btn btn-primary mb-3">Upload New Video</a>
+        <!-- ... rest of the existing code ... -->
+    {% else %}
+        <p>Please sign in or sign up to access the teacher dashboard.</p>
+    {% endif %}
+{% endblock %}
